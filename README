@@ -1,0 +1,60 @@
+# ⚔️ MIRROR SOUL
+
+*A 2D Pixel Art RPG Battle Game*
+
+## 📖 Descripción
+
+**Mirror Soul** es un pequeño videojuego 2D desarrollado en Python utilizando la librería Pygame, como proyecto universitario correspondiente al segundo ciclo de Ingeniería de Software.
+
+El juego toma inspiración de RPGs como **Undertale**, especialmente en su sistema de combate basado en la esquiva de ataques mediante el control de un personaje dentro de un área delimitada.
+
+La historia presenta a un caballero que debe enfrentarse nuevamente a un mago responsable de separar su cuerpo de su alma. El proyecto comienza directamente con este segundo enfrentamiento, dejando fuera acontecimientos anteriores para mantener un alcance de desarrollo reducido.
+
+## 🎮 Características principales
+
+- Gráficos 2D con estética Pixel Art.
+- Sistema de combate inspirado en RPGs.
+- Control de un corazón dentro de un área de combate para esquivar ataques.
+- Un único enemigo: el mago.
+- Patrones de ataque aleatorios.
+- Gestión de estados del personaje principal y del enemigo.
+- Detección de colisiones.
+- Transiciones entre pantallas.
+- Introducción narrativa mediante ilustraciones estáticas.
+
+## 🎯 Objetivos académicos
+
+Aplicar y fortalecer conocimientos de programación mediante:
+
+- Gestión de eventos y entradas del usuario.
+- Implementación de movimiento y animaciones.
+- Detección y manejo de colisiones.
+- Organización de estados y lógica de juego.
+- Generación de patrones de ataque.
+- Gestión de pantallas e interfaces.
+
+## 🛠️ Tecnologías utilizadas
+
+| Herramienta | Uso |
+|---|---|
+| Python 3.14 | Lenguaje de programación |
+| Pygame | Desarrollo del videojuego |
+| Visual Studio Code | Entorno de desarrollo |
+| Git | Control de versiones |
+| GitHub | Repositorio del proyecto |
+
+## 📌 Alcance del proyecto
+
+Se trata de un prototipo académico de alcance reducido, centrado en un único enfrentamiento contra un enemigo.
+
+El desarrollo prioriza la implementación de mecánicas fundamentales sobre la cantidad de contenido, permitiendo experimentar con diferentes conceptos de programación aplicados a videojuegos.
+
+## 🚧 Estado del proyecto
+
+En desarrollo.
+
+Las características descritas representan los objetivos previstos y podrán modificarse durante el proceso de implementación.
+
+## 👨‍💻 Autor
+
+Proyecto universitario desarrollado como parte de la formación académica en Ingeniería de Software.
