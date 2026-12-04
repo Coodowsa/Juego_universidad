@@ -20,7 +20,7 @@ class Nivel:
     def crear_mapa(self):
         for row_index,row in enumerate(WORLD_MAP):
             for col_index, col in enumerate(row):
-                x= col_index * TILESIZE
+                x = col_index * TILESIZE
                 y = row_index * TILESIZE
                 if col  == 'x':
                     Plataforma((x,y), [self.visible_sprite])
@@ -28,4 +28,4 @@ class Nivel:
 
     def run(self):
         #Actualiza y dibuja el juego
-        pass
+        self.visible_sprite.draw(self.mostrar_superficie)
