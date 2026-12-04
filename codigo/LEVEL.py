@@ -23,9 +23,11 @@ class Nivel:
                 x = col_index * TILESIZE
                 y = row_index * TILESIZE
                 if col  == 'x':
-                    Plataforma((x,y), [self.visible_sprite])
-
+                    Plataforma((x,y), [self.visible_sprite,self.obstaculos_sprites])
+                if col == 'p':
+                    self.jugador = Jugador((x,y), [self.visible_sprite], self.obstaculos_sprites)
 
     def run(self):
         #Actualiza y dibuja el juego
         self.visible_sprite.draw(self.mostrar_superficie)
+        self.visible_sprite.update()
