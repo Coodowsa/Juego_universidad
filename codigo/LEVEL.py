@@ -10,7 +10,7 @@ class Nivel:
         self.mostrar_superficie = pygame.display.get_surface()
 
         #Añadir los sprites más adelante
-        self.visible_sprite = pygame.sprite.Group()
+        self.visible_sprite = self.YSortCameraGroup()
         self.obstaculos_sprites = pygame.sprite.Group()
 
         #Sprites
@@ -29,5 +29,35 @@ class Nivel:
 
     def run(self):
         #Actualiza y dibuja el juego
-        self.visible_sprite.draw(self.mostrar_superficie)
+        self.visible_sprite.custom_draw(self.jugador)
         self.visible_sprite.update()
+
+    class YSortCameraGroup(pygame.sprite.Group):
+        
+        def __init__(self):
+            super().__init__()
+            self.display_surface = pygame.display.get_surface()
+            self.half_width = self.display_surface.get_size()[0] // 2
+            self.half_height = self.display_surface.get_size()[1] // 2
+            self.offset = pygame.math.Vector2()
+            self.map_width = max(len(row) for row in WORLD_MAP) * TILESIZE
+            self.map_height = len(WORLD_MAP) * TILESIZE
+
+        def custom_draw(self,player):
+
+            #Centrar la cámara en el jugador
+            self.offset.x = max(
+                0,
+                min(player.rect.centerx - self.half_width,
+                    self.map_width - self.display_surface.get_width())
+            )
+            self.offset.y = max(
+                0,
+                min(player.rect.centery - self.half_height,
+                    self.map_height - self.display_surface.get_height())
+            )
+
+            #for sprite in self.sprites():
+            for sprite in sorted(self.sprites(), key = lambda sprite: sprite.rect.centery):
+                offset_rect = sprite.rect.topleft - self.offset
+                self.display_surface.blit(sprite.image,offset_rect)

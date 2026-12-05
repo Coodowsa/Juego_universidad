@@ -7,3 +7,4 @@ class Plataforma(pygame.sprite.Sprite):
 
         self.image = pygame.image.load('graficos/test/rock.png').convert_alpha()
         self.rect = self.image.get_rect(topleft=pos)
+        self.hitbox = self.rect.copy()
