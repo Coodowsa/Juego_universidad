@@ -1,0 +1,13 @@
+import pygame
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+class Enemigo(pygame.sprite.Sprite):
+    def __init__(self, pos, groups):
+        super().__init__(groups)
+        self.image = pygame.image.load(
+            BASE_DIR / 'graficos' / 'enemy' / 'enemigo.png'
+        ).convert_alpha()
+        self.rect = self.image.get_rect(topleft=pos)

@@ -2,6 +2,7 @@ import pygame
 from pathlib import Path
 from SETTINGS import *
 from PLATAFORMA import Plataforma
+from ENEMY import Enemigo
 from PLAYER import Jugador
 from SUPPORT import *
 
@@ -20,8 +21,13 @@ class Nivel:
         self.visible_sprite = self.YSortCameraGroup(map_width, map_height)
         self.obstaculos_sprites = pygame.sprite.Group()
 
+        self.disparadores = pygame.sprite.Group()
+
         #Sprites
         self.crear_mapa()
+
+         #Zona invisible (columna completa del mapa) que activa el diálogo
+        self.zona_disparo = pygame.Rect(COL_DISPARO * TILESIZE, 0, TILESIZE, map_height)
 
     #Enumerar, contexto -> x = 64 pxls
     def crear_mapa(self):
@@ -40,9 +46,20 @@ class Nivel:
         for position in sorted(collision_positions, key=lambda pos: (pos[1], pos[0])):
             Plataforma(position, [self.visible_sprite, self.obstaculos_sprites], 'invisible')
 
-        self.jugador = Jugador((100, 420), [self.visible_sprite], self.obstaculos_sprites)
+        for row_index, row in enumerate(WORLD_MAP):
+            for col_index, marker in enumerate(row):
+                position = (col_index * TILESIZE, row_index * TILESIZE)
+                if marker == 'p':
+                    self.jugador = Jugador(
+                        position, [self.visible_sprite], self.obstaculos_sprites
+                    )
+                
+                elif marker == 'e':
+                    self.enemigo = Enemigo(position, [self.visible_sprite])
 
-
+    def hay_disparo(self):
+        #True cuando el jugador toca la columna de activación
+        return self.zona_disparo.colliderect(self.jugador.hitbox)
 
     def run(self):
         #Actualiza y dibuja el juego
