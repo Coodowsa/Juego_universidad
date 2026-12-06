@@ -1,6 +1,9 @@
 import pygame
+from pathlib import Path
 from SETTINGS import *
 from SUPPORT import import_folder
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 class Jugador(pygame.sprite.Sprite):
     def __init__(self, pos, groups,obstaculos_sprites):
@@ -21,13 +24,12 @@ class Jugador(pygame.sprite.Sprite):
         self.velocidad = 5
 
     def importar_imagenes_jugador(self):
-        character_path = 'graficos/player/'
+        character_path = BASE_DIR / 'graficos' / 'player'
         self.animations = {'down': [], 'left': [], 'right': [], 'up': [],
                 'down_idle': [], 'left_idle': [], 'right_idle': [], 'up_idle': [],}
         for animation in self.animations.keys():
-            full_ = character_path + animation
+            full_ = character_path / animation
             self.animations[animation] = import_folder(full_)
-
 
     def input(self):
 
@@ -60,7 +62,6 @@ class Jugador(pygame.sprite.Sprite):
         self.hitbox.y += self.direction.y * velocidad
         self.colisiones('vertical') 
         self.rect.center = self.hitbox.center
-
 
     def colisiones(self,direccion):
         if direccion == 'horizontal':

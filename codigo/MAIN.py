@@ -6,6 +6,8 @@ from LEVEL import Nivel
 class Juego:
     def __init__(self):
 
+        
+        
         pygame.init()
         self.pantalla = pygame.display.set_mode((ANCHO,ALTO))
         pygame.display.set_caption("Mirror Soul")
