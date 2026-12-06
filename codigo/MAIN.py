@@ -1,9 +1,13 @@
 import pygame, sys
+from pathlib import Path
 from SETTINGS import *
 from LEVEL import Nivel
 from DIALOGO import Dialogo
 from CINEMATICA import Cinematica
 from PELEA import Pelea
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+MUSICA_PELEA = BASE_DIR / 'musica' / 'Cursed to be Queen.wav'
 
 
 class Juego:
@@ -60,6 +64,8 @@ class Juego:
                 self.cinematica.dibujar()
                 if self.cinematica.terminada:
                     self.pelea = Pelea(self.pantalla)
+                    pygame.mixer.music.load(MUSICA_PELEA)
+                    pygame.mixer.music.play(-1)
                     self.estado = 'pelea'
 
             elif self.estado == 'pelea':
