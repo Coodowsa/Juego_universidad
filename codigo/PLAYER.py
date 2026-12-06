@@ -1,6 +1,5 @@
 import pygame
 from pathlib import Path
-from SETTINGS import *
 from SUPPORT import import_folder
 
 BASE_DIR = Path(__file__).resolve().parent.parent

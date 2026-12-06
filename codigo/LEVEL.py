@@ -12,7 +12,7 @@ class Nivel:
     def __init__(self):
 
         #Mostrar superficie 
-        self.mostrar_superficie = pygame.display.get_surface()
+        
         self.ground_layout = import_csv_layout(BASE_DIR / 'map' / 'map_GROUND.csv')
         map_width = max(len(row) for row in self.ground_layout) * TILESIZE
         map_height = len(self.ground_layout) * TILESIZE

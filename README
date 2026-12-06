@@ -42,6 +42,7 @@ Aplicar y fortalecer conocimientos de programación mediante:
 | Visual Studio Code | Entorno de desarrollo |
 | Git | Control de versiones |
 | GitHub | Repositorio del proyecto |
+| Tiled | Diseño de mapa |
 
 ## 📌 Alcance del proyecto
 
@@ -49,11 +50,21 @@ Se trata de un prototipo académico de alcance reducido, centrado en un único e
 
 El desarrollo prioriza la implementación de mecánicas fundamentales sobre la cantidad de contenido, permitiendo experimentar con diferentes conceptos de programación aplicados a videojuegos.
 
+## Tiempo de desarrollo
+
+El proyecto se desarrolló entre el miércoles 2 y el domingo 6 de diciembre de 2026, con aproximadamente 80 horas de dedicación total.
+
+El desarrollo se realizó en paralelo con mis actividades laborales y académicas, distribuyendo el tiempo entre programación, diseño de sprites, planificación de mecánicas y creación de recursos gráficos.
+
+Fue un proyecto de desarrollo intensivo que me permitió poner en práctica y reforzar conocimientos de Python y Pygame, especialmente en movimiento, colisiones, gestión de estados, cambios de pantalla e interacción con enemigos.
+
 ## 🚧 Estado del proyecto
 
-En desarrollo.
+Finalizado.
 
-Las características descritas representan los objetivos previstos y podrán modificarse durante el proceso de implementación.
+Esta versión representa la entrega final del proyecto universitario. No se contemplan nuevas actualizaciones ni ampliaciones de contenido.
+
+Sin embargo, el aprendizaje de Pygame continuará mediante proyectos y ejercicios independientes, buscando desarrollar la capacidad de programar mecánicas por cuenta propia, consultar documentación y resolver problemas sin depender constantemente de tutoriales (evitando el llamado Tutorial Hell).
 
 ## 👨‍💻 Autor
 
